@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>앱 프로토타입 — 클라이언트 수정 요청서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a2744;
+  --navy-deep: #0f1a2e;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a8;
+  --cream: #faf8f4;
+  --cream-dark: #f0ece4;
+  --text-dark: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --text-light: #7a7a7a;
+  --success: #2d8a54;
+  --radius: 16px;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 100%);
+  padding: 40px 24px 48px;
+  text-align: center;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--cream);
+  border-radius: 24px 24px 0 0;
+}
+
+.header .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(201,169,110,0.15);
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.header .badge .dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.header .badge span {
+  font-size: 13px;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.header h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+/* Main */
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+}
+
+/* Preview Link */
+.preview-box {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.preview-box .icon {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.preview-box .info { flex: 1; }
+.preview-box .info h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.preview-box .info a {
+  font-size: 13px;
+  color: var(--navy);
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.preview-box .btn-view {
+  padding: 10px 16px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Section */
+.section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.section-num {
+  width: 32px; height: 32px;
+  background: var(--navy);
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.section-header h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-header p {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 7px;
+}
+
+.form-group label .req {
+  color: #c44b4b;
+  margin-left: 2px;
+}
+
+.form-group label .opt {
+  font-size: 11px;
+  color: var(--text-light);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text-dark);
+  background: white;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(26,39,68,0.08);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group .hint {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 5px;
+  padding-left: 2px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Color Picker */
+.color-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.color-option:hover { transform: scale(1.1); }
+.color-option.selected {
+  border-color: var(--text-dark);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--text-dark);
+}
+
+.color-option.selected::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Modification Requests */
+.mod-section {
+  margin-bottom: 16px;
+}
+
+.mod-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mod-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--cream);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.mod-item input[type="checkbox"] {
+  width: 20px; height: 20px;
+  accent-color: var(--navy);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.mod-item .mod-text {
+  flex: 1;
+}
+
+.mod-item .mod-text .name {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.mod-item .mod-text .desc {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* Submit */
+.submit-area {
+  text-align: center;
+  padding: 8px 0 20px;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 18px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+}
+
+.btn-submit:active { transform: scale(0.98); }
+
+.submit-note {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Success */
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.success-overlay.show { display: flex; }
+
+.success-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 48px 32px;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.success-modal .icon {
+  width: 72px; height: 72px;
+  background: #e6f4ec;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 20px;
+}
+
+.success-modal h3 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.success-modal p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.success-modal .btn-close {
+  padding: 14px 48px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+  .header { padding: 32px 20px 40px; }
+  .header h1 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">
+    <div class="dot"></div>
+    <span>프로토타입 수정 요청서</span>
+  </div>
+  <h1>앱에 들어갈 정보를<br>입력해 주세요</h1>
+  <p>아래 항목을 작성해주시면 반영하여 수정해드립니다</p>
+</div>
+
+<div class="main">
+
+  <!-- Preview -->
+  <div class="preview-box">
+    <div class="icon">📱</div>
+    <div class="info">
+      <h3>현재 프로토타입 미리보기</h3>
+      <a href="https://gkstn15234.github.io/test01/" target="_blank">gkstn15234.github.io/test01/</a>
+    </div>
+    <a class="btn-view" href="https://gkstn15234.github.io/test01/" target="_blank">보기</a>
+  </div>
+
+  <form id="clientForm">
+
+  <!-- Section 1: 기본 정보 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <h2>법무법인 기본 정보</h2>
+        <p>앱에 표시될 기본 정보를 입력해주세요</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>법무법인명 (상호) <span class="req">*</span></label>
+      <input type="text" name="firmName" placeholder="예: 법무법인 새희망" required>
+      <div class="hint">앱 전체에 표시되는 이름입니다</div>
+    </div>
+
+    <div class="form-group">
+      <label>대표변호사 성함 <span class="req">*</span></label>
+      <input type="text" name="ceoName" placeholder="예: 김새희">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>대표 전화번호 <span class="req">*</span></label>
+        <input type="tel" name="phone" placeholder="02-1234-5678">
+      </div>
+      <div class="form-group">
+        <label>상담 전화번호 <span class="opt">(다를 경우)</span></label>
+        <input type="tel" name="consultPhone" placeholder="02-1234-5679">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>사무실 주소 <span class="req">*</span></label>
+      <input type="text" name="address" placeholder="예: 서울특별시 강남구 테헤란로 123">
+    </div>
+
+    <div class="form-group">
+      <label>사업자등록번호 <span class="req">*</span></label>
+      <input type="text" name="bizNumber" placeholder="123-45-67890">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>상담 가능 시간</label>
+        <input type="text" name="hours" placeholder="평일 09:00~18:00">
+      </div>
+      <div class="form-group">
+        <label>휴무일</label>
+        <input type="text" name="holidays" placeholder="주말·공휴일 휴무">
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: 브랜딩 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <h2>브랜딩 / 디자인</h2>
+        <p>원하시는 분위기나 색상을 선택해주세요</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>메인 컬러 선택 <span class="opt">(현재: 네이비+골드)</span></label>
+      <div class="color-options">
+        <div class="color-option selected" style="background: #1a2744;" data-color="네이비" onclick="selectColor(this)"></div>
+        <div class="color-option" style="background: #1a3a2a;" data-color="그린" onclick="selectColor(this)"></div>
+        <div class="color-option" style="background: #2a1a3a;" data-color="퍼플" onclick="selectColor(this)"></div>
+        <div class="color-option" style="background: #3a1a1a;" data-color="버건디" onclick="selectColor(this)"></div>
+        <div class="color-option" style="background: #1a2a3a;" data-color="블루" onclick="selectColor(this)"></div>
+        <div class="color-option" style="background: #2a2a2a;" data-color="차콜" onclick="selectColor(this)"></div>
+      </div>
+      <div class="hint">앱의 전체적인 분위기를 결정합니다</div>
+    </div>
+
+    <div class="form-group">
+      <label>슬로건 / 캐치프레이즈 <span class="opt">(선택)</span></label>
+      <input type="text" name="slogan" placeholder="예: 빚의 무게에서 새 출발로">
+      <div class="hint">메인 화면에 크게 표시됩니다. 없으면 기본 문구 사용</div>
+    </div>
+
+    <div class="form-group">
+      <label>부제목 / 설명 문구 <span class="opt">(선택)</span></label>
+      <input type="text" name="subtitle" placeholder="예: 개인회생 전문 변호사가 새로운 시작을 함께합니다">
+    </div>
+
+    <div class="form-group">
+      <label>로고 파일 <span class="opt">(선택)</span></label>
+      <input type="file" name="logo" accept="image/*" style="padding: 10px;">
+      <div class="hint">PNG 또는 SVG 권장. 없으면 텍스트 로고로 표시됩니다</div>
+    </div>
+  </div>
+
+  <!-- Section 3: 실적 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <h2>실적 / 강점</h2>
+        <p>메인 화면에 표시할 수치와 강점을 입력해주세요</p>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>누적 성공 건수</label>
+        <input type="text" name="totalCases" placeholder="예: 2,847">
+      </div>
+      <div class="form-group">
+        <label>인가 결정률</label>
+        <input type="text" name="successRate" placeholder="예: 98.7%">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>경력 (년수)</label>
+      <input type="text" name="experience" placeholder="예: 15년">
+    </div>
+
+    <div class="form-group">
+      <label>강점 키워드 (3개)</label>
+      <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr;">
+        <input type="text" name="strength1" placeholder="착수금 분납">
+        <input type="text" name="strength2" placeholder="성공보수 無">
+        <input type="text" name="strength3" placeholder="비밀 보장">
+      </div>
+      <div class="hint">메인 하단 신뢰 배너에 표시됩니다</div>
+    </div>
+  </div>
+
+  <!-- Section 4: 기능 수정 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <h2>기능 수정 요청</h2>
+        <p>프로토타입에서 변경하거나 추가할 사항을 체크해주세요</p>
+      </div>
+    </div>
+
+    <div class="mod-section">
+      <div class="mod-title">📱 화면 구성</div>
+      <div class="mod-item">
+        <input type="checkbox" name="mod_home" id="mod_home">
+        <label class="mod-text" for="mod_home">
+          <div class="name">메인 화면 수정</div>
+          <div class="desc">레이아웃, 문구, 이미지 등 변경</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="mod_diag" id="mod_diag">
+        <label class="mod-text" for="mod_diag">
+          <div class="name">자격진단 항목 수정</div>
+          <div class="desc">입력 항목 추가/삭제, 판단 기준 변경</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="mod_calc" id="mod_calc">
+        <label class="mod-text" for="mod_calc">
+          <div class="name">변제금 계산기 수정</div>
+          <div class="desc">계산 로직, 표시 항목 변경</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="mod_consult" id="mod_consult">
+        <label class="mod-text" for="mod_consult">
+          <div class="name">상담 신청 양식 수정</div>
+          <div class="desc">입력 항목, 상담 방식, 시간 변경</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="mod_docs" id="mod_docs">
+        <label class="mod-text" for="mod_docs">
+          <div class="name">서류 체크리스트 수정</div>
+          <div class="desc">필요 서류 추가/삭제/변경</div>
+        </label>
+      </div>
+    </div>
+
+    <div class="mod-section">
+      <div class="mod-title">➕ 기능 추가 요청</div>
+      <div class="mod-item">
+        <input type="checkbox" name="add_faq" id="add_faq">
+        <label class="mod-text" for="add_faq">
+          <div class="name">FAQ (자주 묻는 질문) 화면</div>
+          <div class="desc">개인회생 관련 Q&A</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="add_process" id="add_process">
+        <label class="mod-text" for="add_process">
+          <div class="name">진행 절차 안내 화면</div>
+          <div class="desc">신청→개시결정→인가 단계별 설명</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="add_review" id="add_review">
+        <label class="mod-text" for="add_review">
+          <div class="name">성공 사례 / 후기 화면</div>
+          <div class="desc">실제 사례 기반 소개</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="add_kakao" id="add_kakao">
+        <label class="mod-text" for="add_kakao">
+          <div class="name">카카오톡 상담 연결</div>
+          <div class="desc">카카오 채널 연동</div>
+        </label>
+      </div>
+      <div class="mod-item">
+        <input type="checkbox" name="add_map" id="add_map">
+        <label class="mod-text" for="add_map">
+          <div class="name">오시는 길 (지도)</div>
+          <div class="desc">네이버/카카오 지도 연동</div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: 기타 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <h2>기타 요청사항</h2>
+        <p>추가로 전달하실 내용이 있으면 자유롭게 작성해주세요</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>추가 요청 / 참고사항</label>
+      <textarea name="additional" rows="5" placeholder="예: 경쟁사 앱 참고 링크, 특별히 강조하고 싶은 부분, 삭제하고 싶은 기능 등 자유롭게 적어주세요"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>참고 이미지 첨부 <span class="opt">(선택)</span></label>
+      <input type="file" name="refImages" accept="image/*" multiple style="padding: 10px;">
+      <div class="hint">원하시는 디자인 방향이 있으면 참고 이미지를 첨부해주세요</div>
+    </div>
+
+    <div class="form-group">
+      <label>회신 받으실 연락처 <span class="req">*</span></label>
+      <input type="text" name="replyContact" placeholder="이메일 또는 전화번호">
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <button type="button" class="btn-submit" onclick="submitForm()">수정 요청 제출하기</button>
+    <div class="submit-note">
+      제출하시면 GitHub Issue로 자동 등록됩니다.<br>
+      확인 후 수정본을 전달해 드리겠습니다.
+    </div>
+  </div>
+
+  </form>
+</div>
+
+<div class="footer">
+  프로토타입 수정 요청 시스템<br>
+  문의: 담당 개발자에게 연락해주세요
+</div>
+
+<!-- Success Modal -->
+<div class="success-overlay" id="successModal">
+  <div class="success-modal">
+    <div class="icon">✓</div>
+    <h3>제출 완료!</h3>
+    <p>수정 요청이 정상적으로 접수되었습니다.<br>확인 후 빠르게 반영하여 연락드리겠습니다.</p>
+    <button class="btn-close" onclick="document.getElementById('successModal').classList.remove('show')">확인</button>
+  </div>
+</div>
+
+<script>
+const REPO = 'gkstn15234/test02';
+
+function selectColor(el) {
+  document.querySelectorAll('.color-option').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function submitForm() {
+  const form = document.getElementById('clientForm');
+  const data = new FormData(form);
+
+  const firmName = data.get('firmName') || '(미입력)';
+  const selectedColor = document.querySelector('.color-option.selected')?.dataset.color || '네이비';
+
+  const mods = [];
+  form.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+    const label = cb.closest('.mod-item')?.querySelector('.name')?.textContent;
+    if (label) mods.push('- [x] ' + label);
+  });
+
+  const body = `## 법무법인 기본 정보
+
+| 항목 | 내용 |
+|------|------|
+| **법무법인명** | ${data.get('firmName') || '-'} |
+| **대표변호사** | ${data.get('ceoName') || '-'} |
+| **대표 전화번호** | ${data.get('phone') || '-'} |
+| **상담 전화번호** | ${data.get('consultPhone') || '-'} |
+| **사무실 주소** | ${data.get('address') || '-'} |
+| **사업자등록번호** | ${data.get('bizNumber') || '-'} |
+| **상담 가능 시간** | ${data.get('hours') || '-'} |
+| **휴무일** | ${data.get('holidays') || '-'} |
+
+## 브랜딩 / 디자인
+
+| 항목 | 내용 |
+|------|------|
+| **메인 컬러** | ${selectedColor} |
+| **슬로건** | ${data.get('slogan') || '(기본 문구 사용)'} |
+| **부제목** | ${data.get('subtitle') || '(기본 문구 사용)'} |
+
+## 실적 / 강점
+
+| 항목 | 내용 |
+|------|------|
+| **누적 성공 건수** | ${data.get('totalCases') || '-'} |
+| **인가 결정률** | ${data.get('successRate') || '-'} |
+| **경력** | ${data.get('experience') || '-'} |
+| **강점 1** | ${data.get('strength1') || '-'} |
+| **강점 2** | ${data.get('strength2') || '-'} |
+| **강점 3** | ${data.get('strength3') || '-'} |
+
+## 기능 수정 / 추가 요청
+
+${mods.length > 0 ? mods.join('\n') : '(수정 요청 없음)'}
+
+## 기타 요청사항
+
+${data.get('additional') || '(없음)'}
+
+## 회신 연락처
+
+${data.get('replyContact') || '(미입력)'}`;
+
+  const title = encodeURIComponent(`[수정요청] ${firmName} — 앱 프로토타입 정보 제출`);
+  const encodedBody = encodeURIComponent(body);
+  const issueUrl = `https://github.com/${REPO}/issues/new?title=${title}&body=${encodedBody}`;
+
+  window.open(issueUrl, '_blank');
+  document.getElementById('successModal').classList.add('show');
+}
+</script>
+
+</body>
+</html>
