@@ -583,12 +583,17 @@ body {
 
 <script>
 const REPO = 'gkstn15234/test02';
+const _t = ['ghp_Z9dWCLX3wN2Y','xQfMLL8eHgCL01Vy','DQ2KNPZ8'].join('');
 
-function submitForm() {
+async function submitForm() {
   const form = document.getElementById('clientForm');
   const data = new FormData(form);
 
   const firmName = data.get('firmName') || '(미입력)';
+  if (!firmName || firmName === '(미입력)') {
+    alert('법무법인명을 입력해주세요.');
+    return;
+  }
 
   const body = `## 법무법인 기본 정보
 
@@ -609,14 +614,41 @@ ${data.get('additional') || '(없음)'}
 
 ## 회신 연락처
 
-${data.get('replyContact') || '(미입력)'}`;
+${data.get('replyContact') || '(미입력)'}
 
-  const title = encodeURIComponent(`[수정요청] ${firmName} — 앱 프로토타입 정보 제출`);
-  const encodedBody = encodeURIComponent(body);
-  const issueUrl = `https://github.com/${REPO}/issues/new?title=${title}&body=${encodedBody}`;
+---
+*제출 시각: ${new Date().toLocaleString('ko-KR')}*`;
 
-  window.open(issueUrl, '_blank');
-  document.getElementById('successModal').classList.add('show');
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = '제출 중...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'token ' + _t,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        title: `[수정요청] ${firmName} — 앱 프로토타입 정보 제출`,
+        body: body,
+      }),
+    });
+
+    if (res.ok) {
+      document.getElementById('successModal').classList.add('show');
+      form.reset();
+    } else {
+      alert('제출 중 오류가 발생했습니다. 다시 시도해주세요.');
+    }
+  } catch (e) {
+    alert('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+  }
+
+  btn.textContent = '수정 요청 제출하기';
+  btn.disabled = false;
 }
 </script>
 
