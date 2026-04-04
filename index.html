@@ -453,10 +453,10 @@ body {
 <div class="header">
   <div class="badge">
     <div class="dot"></div>
-    <span>프로토타입 수정 요청서</span>
+    <span>프로토타입 진행 현황</span>
   </div>
-  <h1>앱에 들어갈 정보를<br>입력해 주세요</h1>
-  <p>아래 항목을 작성해주시면 반영하여 수정해드립니다</p>
+  <h1>수정사항이<br>반영되었습니다</h1>
+  <p>요청하신 정보가 앱에 적용 완료되었습니다</p>
 </div>
 
 <div class="main">
@@ -471,98 +471,172 @@ body {
     <a class="btn-view" href="https://gkstn15234.github.io/test01/" target="_blank">보기</a>
   </div>
 
-  <form id="clientForm">
-
-  <!-- Section 1: 기본 정보 -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">1</div>
+  <!-- 반영 완료 알림 -->
+  <div class="section" style="border-left: 4px solid var(--success); background: #f6faf8;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+      <div style="width:48px;height:48px;background:#e6f4ec;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">✓</div>
       <div>
-        <h2>법무법인 기본 정보</h2>
-        <p>앱에 표시될 기본 정보를 입력해주세요</p>
+        <h3 style="font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:var(--success);">수정사항 반영 완료</h3>
+        <p style="font-size:13px;color:var(--text-light);margin-top:2px;">2026년 4월 4일 반영</p>
       </div>
     </div>
-
-    <div class="form-group">
-      <label>법무법인명 (상호) <span class="req">*</span></label>
-      <input type="text" name="firmName" placeholder="예: 법무법인 새희망" required>
-      <div class="hint">앱 전체에 표시되는 이름입니다</div>
-    </div>
-
-    <div class="form-group">
-      <label>대표변호사 성함 <span class="req">*</span></label>
-      <input type="text" name="ceoName" placeholder="예: 김새희">
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label>대표 전화번호 <span class="req">*</span></label>
-        <input type="tel" name="phone" placeholder="02-1234-5678">
-      </div>
-      <div class="form-group">
-        <label>상담 전화번호 <span class="opt">(다를 경우)</span></label>
-        <input type="tel" name="consultPhone" placeholder="02-1234-5679">
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label>사무실 주소 <span class="req">*</span></label>
-      <input type="text" name="address" placeholder="예: 서울특별시 강남구 테헤란로 123">
-    </div>
-
-    <div class="form-group">
-      <label>사업자등록번호 <span class="req">*</span></label>
-      <input type="text" name="bizNumber" placeholder="123-45-67890">
-    </div>
-
-    <div class="form-row">
-      <div class="form-group">
-        <label>상담 가능 시간</label>
-        <input type="text" name="hours" placeholder="평일 09:00~18:00">
-      </div>
-      <div class="form-group">
-        <label>휴무일</label>
-        <input type="text" name="holidays" placeholder="주말·공휴일 휴무">
+    <div style="background:white;border-radius:12px;padding:16px;">
+      <div style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:10px;">반영된 항목</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);">
+          <span style="color:var(--success);font-weight:700;">✓</span> 법무법인명 → 주안합동법률사무소
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);">
+          <span style="color:var(--success);font-weight:700;">✓</span> 대표변호사 → 황찬욱
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);">
+          <span style="color:var(--success);font-weight:700;">✓</span> 전화번호 → 032-861-4477
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);">
+          <span style="color:var(--success);font-weight:700;">✓</span> 주소 → 인천광역시 미추홀구 소성로 197
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);">
+          <span style="color:var(--success);font-weight:700;">✓</span> 사업자등록번호 → 131-94-01035
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);">
+          <span style="color:var(--success);font-weight:700;">✓</span> 불필요 문구 제거 (15년 경력, 착수금 분납, 성공보수 無, 비밀 보장)
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Section 2: 기타 -->
+  <!-- 진행 타임라인 -->
   <div class="section">
     <div class="section-header">
-      <div class="section-num">2</div>
+      <div class="section-num" style="background:var(--gold);color:var(--navy-deep);">📋</div>
       <div>
-        <h2>기타 요청사항</h2>
-        <p>추가로 전달하실 내용이 있으면 자유롭게 작성해주세요</p>
+        <h2>프로젝트 진행 현황</h2>
+        <p>앱 완성까지의 전체 진행 과정입니다</p>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:600;color:var(--text-dark);">전체 진행률</span>
+        <span style="font-size:14px;font-weight:700;color:var(--gold);">40%</span>
+      </div>
+      <div style="height:12px;background:var(--cream-dark);border-radius:6px;overflow:hidden;">
+        <div style="height:100%;width:40%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:6px;transition:width 1s ease;"></div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div style="position:relative;padding-left:32px;">
+      <!-- Line -->
+      <div style="position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--success),var(--success) 40%,var(--cream-dark) 40%);"></div>
+
+      <!-- Step 1: 완료 -->
+      <div style="position:relative;margin-bottom:28px;">
+        <div style="position:absolute;left:-32px;top:0;width:24px;height:24px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <span style="color:white;font-size:12px;font-weight:700;">✓</span>
+        </div>
+        <div style="background:white;border-radius:12px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,0.06);border:1px solid #e6f4ec;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:14px;font-weight:700;color:var(--text-dark);">프로토타입 제작</span>
+            <span style="font-size:11px;padding:3px 10px;background:#e6f4ec;color:var(--success);border-radius:6px;font-weight:600;">완료</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-light);line-height:1.5;">앱 프로토타입 초안 제작 및 전달</p>
+          <p style="font-size:11px;color:var(--text-light);margin-top:4px;">2026.04.01</p>
+        </div>
+      </div>
+
+      <!-- Step 2: 완료 -->
+      <div style="position:relative;margin-bottom:28px;">
+        <div style="position:absolute;left:-32px;top:0;width:24px;height:24px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <span style="color:white;font-size:12px;font-weight:700;">✓</span>
+        </div>
+        <div style="background:white;border-radius:12px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,0.06);border:1px solid #e6f4ec;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:14px;font-weight:700;color:var(--text-dark);">클라이언트 정보 반영</span>
+            <span style="font-size:11px;padding:3px 10px;background:#e6f4ec;color:var(--success);border-radius:6px;font-weight:600;">완료</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-light);line-height:1.5;">주안합동법률사무소 정보 반영 및 불필요 문구 제거</p>
+          <p style="font-size:11px;color:var(--text-light);margin-top:4px;">2026.04.04</p>
+        </div>
+      </div>
+
+      <!-- Step 3: 진행 중 -->
+      <div style="position:relative;margin-bottom:28px;">
+        <div style="position:absolute;left:-32px;top:0;width:24px;height:24px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite;">
+          <span style="color:var(--navy-deep);font-size:12px;font-weight:700;">3</span>
+        </div>
+        <div style="background:white;border-radius:12px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,0.06);border:1px solid var(--gold);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:14px;font-weight:700;color:var(--text-dark);">앱 심사 진행</span>
+            <span style="font-size:11px;padding:3px 10px;background:#fff8eb;color:#b8860b;border-radius:6px;font-weight:600;">진행 중</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-light);line-height:1.5;">앱스토어 / 플레이스토어 심사 제출 및 검토</p>
+          <p style="font-size:11px;color:var(--text-light);margin-top:4px;">2026.04.04 ~</p>
+        </div>
+      </div>
+
+      <!-- Step 4: 대기 -->
+      <div style="position:relative;margin-bottom:28px;">
+        <div style="position:absolute;left:-32px;top:0;width:24px;height:24px;background:var(--cream-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <span style="color:var(--text-light);font-size:12px;font-weight:700;">4</span>
+        </div>
+        <div style="background:white;border-radius:12px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,0.06);opacity:0.7;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:14px;font-weight:700;color:var(--text-dark);">심사 결과 확인 / 추가 수정</span>
+            <span style="font-size:11px;padding:3px 10px;background:var(--cream-dark);color:var(--text-light);border-radius:6px;font-weight:600;">대기</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-light);line-height:1.5;">심사 결과에 따라 수정사항 있을 시 즉시 반영</p>
+          <p style="font-size:11px;color:var(--text-light);margin-top:4px;">심사 완료 후</p>
+        </div>
+      </div>
+
+      <!-- Step 5: 대기 -->
+      <div style="position:relative;">
+        <div style="position:absolute;left:-32px;top:0;width:24px;height:24px;background:var(--cream-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+          <span style="color:var(--text-light);font-size:12px;font-weight:700;">5</span>
+        </div>
+        <div style="background:white;border-radius:12px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,0.06);opacity:0.7;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:14px;font-weight:700;color:var(--text-dark);">최종 인도</span>
+            <span style="font-size:11px;padding:3px 10px;background:var(--cream-dark);color:var(--text-light);border-radius:6px;font-weight:600;">대기</span>
+          </div>
+          <p style="font-size:12px;color:var(--text-light);line-height:1.5;">앱 최종 완성본 인도 및 운영 안내</p>
+          <p style="font-size:11px;color:var(--text-light);margin-top:4px;">전체 완료 후</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 추가 수정 요청 폼 -->
+  <form id="clientForm">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">+</div>
+      <div>
+        <h2>추가 수정 요청</h2>
+        <p>추가로 수정할 내용이 있으시면 아래에 작성해주세요</p>
       </div>
     </div>
 
     <div class="form-group">
-      <label>추가 요청 / 참고사항</label>
-      <textarea name="additional" rows="5" placeholder="예: 경쟁사 앱 참고 링크, 특별히 강조하고 싶은 부분, 삭제하고 싶은 기능 등 자유롭게 적어주세요"></textarea>
+      <label>추가 요청사항</label>
+      <textarea name="additional" rows="5" placeholder="추가로 수정하거나 변경하고 싶은 내용을 자유롭게 적어주세요"></textarea>
     </div>
 
     <div class="form-group">
       <label>참고 이미지 첨부 <span class="opt">(선택)</span></label>
       <input type="file" name="refImages" accept="image/*" multiple style="padding: 10px;">
-      <div class="hint">원하시는 디자인 방향이 있으면 참고 이미지를 첨부해주세요</div>
-    </div>
-
-    <div class="form-group">
-      <label>회신 받으실 연락처 <span class="req">*</span></label>
-      <input type="text" name="replyContact" placeholder="이메일 또는 전화번호">
     </div>
   </div>
 
-  <!-- Submit -->
   <div class="submit-area">
-    <button type="button" class="btn-submit" onclick="submitForm()">수정 요청 제출하기</button>
+    <button type="button" class="btn-submit" onclick="submitForm()">추가 수정 요청하기</button>
     <div class="submit-note">
-      제출하시면 GitHub Issue로 자동 등록됩니다.<br>
-      확인 후 수정본을 전달해 드리겠습니다.
+      추가 요청사항이 있으시면 언제든 제출해주세요.
     </div>
   </div>
-
   </form>
 </div>
 
@@ -589,32 +663,15 @@ async function submitForm() {
   const form = document.getElementById('clientForm');
   const data = new FormData(form);
 
-  const firmName = data.get('firmName') || '(미입력)';
-  if (!firmName || firmName === '(미입력)') {
-    alert('법무법인명을 입력해주세요.');
+  const additional = data.get('additional') || '';
+  if (!additional.trim()) {
+    alert('추가 요청사항을 입력해주세요.');
     return;
   }
 
-  const body = `## 법무법인 기본 정보
+  const body = `## 추가 수정 요청
 
-| 항목 | 내용 |
-|------|------|
-| **법무법인명** | ${data.get('firmName') || '-'} |
-| **대표변호사** | ${data.get('ceoName') || '-'} |
-| **대표 전화번호** | ${data.get('phone') || '-'} |
-| **상담 전화번호** | ${data.get('consultPhone') || '-'} |
-| **사무실 주소** | ${data.get('address') || '-'} |
-| **사업자등록번호** | ${data.get('bizNumber') || '-'} |
-| **상담 가능 시간** | ${data.get('hours') || '-'} |
-| **휴무일** | ${data.get('holidays') || '-'} |
-
-## 기타 요청사항
-
-${data.get('additional') || '(없음)'}
-
-## 회신 연락처
-
-${data.get('replyContact') || '(미입력)'}
+${additional}
 
 ---
 *제출 시각: ${new Date().toLocaleString('ko-KR')}*`;
@@ -632,7 +689,7 @@ ${data.get('replyContact') || '(미입력)'}
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        title: `[수정요청] ${firmName} — 앱 프로토타입 정보 제출`,
+        title: `[추가수정] 주안합동법률사무소 — ${new Date().toLocaleDateString('ko-KR')}`,
         body: body,
       }),
     });
